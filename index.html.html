@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physical Security Controls — Network+ N10-009 | 11.3</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap');
+
+  :root {
+    --blue-50:#E6F1FB;--blue-200:#85B7EB;--blue-400:#378ADD;--blue-600:#185FA5;--blue-800:#0C447C;
+    --teal-50:#E1F5EE;--teal-600:#0F6E56;--teal-800:#085041;
+    --green-50:#EAF3DE;--green-600:#3B6D11;--green-800:#27500A;
+    --amber-50:#FAEEDA;--amber-600:#854F0B;--amber-800:#633806;
+    --red-50:#FCEBEB;--red-600:#A32D2D;--red-800:#791F1F;
+    --purple-50:#EEEDFE;--purple-600:#534AB7;--purple-800:#3C3489;
+    --coral-50:#FAECE7;--coral-600:#993C1D;--coral-800:#712B13;
+    --gray-50:#F1EFE8;--gray-100:#D3D1C7;--gray-400:#888780;--gray-600:#5F5E5A;
+    --bg:#F7F6F3;--surface:#FFFFFF;--border:#E2E0D8;--border-strong:#C8C6BC;
+    --text:#1A1A18;--text-secondary:#5C5B57;--text-tertiary:#9A9891;
+    --radius:8px;--radius-lg:12px;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;}
+
+  .page-header{background:var(--surface);border-bottom:1px solid var(--border);padding:1.25rem 2rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+  .header-left h1{font-size:18px;font-weight:600;color:var(--text);}
+  .header-left p{font-size:13px;color:var(--text-secondary);margin-top:2px;}
+  .tab-nav{display:flex;gap:4px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);padding:3px;}
+  .tab-btn{padding:6px 14px;font-size:13px;font-weight:500;border-radius:6px;border:none;background:transparent;color:var(--text-secondary);cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .tab-btn.active{background:var(--surface);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.08);}
+
+  .tab-panel{display:none;padding:2rem;}
+  .tab-panel.active{display:block;}
+
+  /* ── QUIZ STYLES ── */
+  .quiz-wrap{max-width:700px;margin:0 auto;}
+  .prog-row{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;}
+  .prog-bar{flex:1;height:5px;background:var(--gray-100);border-radius:3px;overflow:hidden;}
+  .prog-fill{height:100%;background:var(--blue-400);border-radius:3px;transition:width .4s;}
+  .prog-label{font-size:13px;color:var(--text-tertiary);white-space:nowrap;font-family:'DM Mono',monospace;}
+  .section-badge{display:inline-block;font-size:12px;font-weight:500;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+  .badge-blue{background:var(--blue-50);color:var(--blue-800);}
+  .badge-teal{background:var(--teal-50);color:var(--teal-800);}
+  .badge-purple{background:var(--purple-50);color:var(--purple-800);}
+  .scenario-box{background:var(--bg);border-left:3px solid var(--blue-400);padding:12px 16px;margin-bottom:1.25rem;}
+  .scenario-label{font-size:11px;font-weight:600;color:var(--blue-600);text-transform:uppercase;letter-spacing:.06em;margin-bottom:5px;}
+  .scenario-box p{font-size:14px;color:var(--text-secondary);line-height:1.65;}
+  .q-text{font-size:16px;font-weight:500;color:var(--text);margin:0 0 1rem;line-height:1.5;}
+  .choices-grid{display:grid;gap:8px;margin-bottom:1rem;}
+  .choice{text-align:left;padding:11px 15px;font-size:14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;line-height:1.4;width:100%;font-family:'DM Sans',sans-serif;transition:border-color .15s,background .15s;}
+  .choice:hover:not(:disabled){background:var(--bg);border-color:var(--border-strong);}
+  .choice.correct{background:var(--green-50);border-color:var(--green-600);color:var(--green-800);}
+  .choice.wrong{background:var(--red-50);border-color:var(--red-600);color:var(--red-800);}
+  .choice.reveal{background:var(--green-50);border-color:var(--green-600);color:var(--green-800);}
+  .choice:disabled{cursor:default;}
+  .feedback-box{border-radius:var(--radius);padding:11px 14px;font-size:14px;line-height:1.55;margin-bottom:1rem;}
+  .fb-correct{background:var(--green-50);color:var(--green-800);}
+  .fb-wrong{background:var(--red-50);color:var(--red-800);}
+  .dragdrop-area{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+  .drag-bank{background:var(--bg);border-radius:var(--radius);padding:12px;min-height:80px;}
+  .drag-bank-label{font-size:12px;color:var(--text-secondary);margin-bottom:8px;font-weight:500;}
+  .drop-zones{display:grid;gap:8px;}
+  .drop-zone{border:1.5px dashed var(--border-strong);border-radius:var(--radius);padding:8px 12px;min-height:44px;font-size:13px;color:var(--text-secondary);display:flex;align-items:center;gap:8px;cursor:pointer;transition:border-color .15s,background .15s;}
+  .drop-zone:hover{border-color:var(--blue-400);background:var(--blue-50);}
+  .drop-zone.filled{border-style:solid;border-color:var(--border);color:var(--text);}
+  .drop-zone.dz-correct{border-color:var(--green-600);background:var(--green-50);color:var(--green-800);}
+  .drop-zone.dz-wrong{border-color:var(--red-600);background:var(--red-50);color:var(--red-800);}
+  .drag-chip{display:inline-block;font-size:13px;font-weight:500;padding:5px 12px;border-radius:20px;background:var(--surface);border:1px solid var(--border);cursor:pointer;margin:3px;color:var(--text);}
+  .drag-chip:hover{background:var(--bg);}
+  .drag-chip.used{opacity:.35;pointer-events:none;}
+  textarea{width:100%;font-size:14px;padding:10px 12px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);resize:vertical;min-height:90px;font-family:'DM Sans',sans-serif;line-height:1.6;}
+  textarea:focus{outline:none;border-color:var(--blue-400);}
+  .btn-submit{padding:8px 18px;font-size:14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .btn-next{padding:8px 20px;font-size:14px;font-weight:500;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .btn-next:disabled{opacity:.35;cursor:default;}
+  .row-btns{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:1rem;}
+  .skip-btn{font-size:13px;color:var(--text-tertiary);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .done-screen{text-align:center;padding:3rem 1rem;}
+  .done-score{font-size:56px;font-weight:600;color:var(--text);}
+  .done-label{font-size:15px;color:var(--text-secondary);margin-bottom:1.5rem;}
+  .done-msg{font-size:14px;color:var(--text-secondary);max-width:400px;margin:0 auto 1.5rem;}
+  .score-breakdown{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:1.5rem 0;}
+  .score-card{background:var(--bg);border-radius:var(--radius);padding:14px;text-align:center;}
+  .sc-label{font-size:12px;color:var(--text-secondary);margin-bottom:4px;}
+  .sc-val{font-size:22px;font-weight:600;color:var(--text);}
+  .restart-btn{padding:10px 28px;font-size:14px;font-weight:500;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;}
+
+  /* ── FLOOR PLAN STYLES ── */
+  .fp-wrap{max-width:900px;margin:0 auto;}
+  .fp-header{margin-bottom:1rem;}
+  .fp-header h2{font-size:16px;font-weight:600;margin-bottom:4px;}
+  .fp-header p{font-size:13px;color:var(--text-secondary);line-height:1.5;}
+  .fp-layout{display:grid;grid-template-columns:1fr 160px;gap:14px;align-items:start;}
+  .fp-canvas-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px;}
+  .fp-canvas-label{font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px;}
+  #fpsvg{display:block;width:100%;height:auto;}
+  .fp-legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;}
+  .leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text-secondary);}
+  .leg-dot{width:10px;height:10px;border-radius:2px;flex-shrink:0;}
+  .fp-toolbar{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px;}
+  .tb-label{font-size:11px;font-weight:600;color:var(--text-tertiary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px;}
+  .tool-item{display:flex;align-items:center;gap:8px;padding:8px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg);cursor:grab;margin-bottom:6px;user-select:none;transition:border-color .15s,background .15s;}
+  .tool-item:last-child{margin-bottom:0;}
+  .tool-item:hover:not(.depleted){background:var(--surface);border-color:var(--border-strong);}
+  .tool-item.selected{border-width:1.5px;}
+  .tool-item.depleted{opacity:.35;cursor:not-allowed;}
+  .tool-icon{width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:13px;font-weight:700;}
+  .tool-name{font-size:12px;font-weight:500;line-height:1.2;}
+  .tool-count{font-size:11px;color:var(--text-tertiary);}
+  .fp-score-row{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap;}
+  .fp-pill{font-size:12px;font-weight:500;padding:4px 10px;border-radius:20px;}
+  .fp-feedback{background:var(--bg);border-radius:var(--radius);padding:11px 14px;font-size:13px;line-height:1.55;margin-top:12px;min-height:50px;color:var(--text-secondary);}
+  .fp-btn-row{display:flex;gap:8px;margin-top:10px;}
+  .btn-check{padding:7px 16px;font-size:13px;font-weight:500;border-radius:var(--radius);border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-family:'DM Sans',sans-serif;}
+  .btn-reset{padding:7px 14px;font-size:13px;border-radius:var(--radius);border:1px solid var(--border);background:transparent;color:var(--text-secondary);cursor:pointer;font-family:'DM Sans',sans-serif;}
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div class="header-left">
+    <h1>Physical Security Controls</h1>
+    <p>Network+ N10-009 &nbsp;·&nbsp; CertMaster Learn 11.3 &nbsp;·&nbsp; Locks, Cameras &amp; Geofencing</p>
+  </div>
+  <div class="tab-nav">
+    <button class="tab-btn active" onclick="switchTab('quiz',this)">Quiz assignment</button>
+    <button class="tab-btn" onclick="switchTab('floorplan',this)">Floor plan activity</button>
+  </div>
+</div>
+
+<!-- ═══════════════ QUIZ TAB ═══════════════ -->
+<div class="tab-panel active" id="tab-quiz">
+<div class="quiz-wrap" id="quiz-app"></div>
+</div>
+
+<!-- ═══════════════ FLOOR PLAN TAB ═══════════════ -->
+<div class="tab-panel" id="tab-floorplan">
+<div class="fp-wrap">
+  <div class="fp-header">
+    <h2>Secure the building</h2>
+    <p>You are a security consultant hired to protect a corporate office. Drag controls from the toolbar onto the floor plan, or click a tool then click a zone. Place the correct control in every zone to complete the assessment.</p>
+  </div>
+
+  <div class="fp-score-row">
+    <span class="fp-pill" id="fp-placed-pill" style="background:var(--blue-50);color:var(--blue-800);">0 placed</span>
+    <span class="fp-pill" id="fp-zones-pill" style="background:var(--bg);color:var(--text-secondary);">10 zones total</span>
+  </div>
+
+  <div class="fp-layout">
+    <div class="fp-canvas-wrap">
+      <div class="fp-canvas-label">Corporate office — ground floor</div>
+      <svg id="fpsvg" viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg"></svg>
+      <div class="fp-legend">
+        <div class="leg-item"><div class="leg-dot" style="background:#CBD5E1;border:1px dashed #aaa;"></div>Door / entry zone</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#FDE8CC;border:1px dashed #aaa;"></div>Camera zone</div>
+        <div class="leg-item"><div class="leg-dot" style="background:#E0D9F7;border:1px dashed #aaa;"></div>Rack / cage zone</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="fp-toolbar">
+        <div class="tb-label">Security controls</div>
+        <div id="fp-toollist"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fp-feedback" id="fp-feedback">Click a zone on the floor plan to select it, then pick a control from the toolbar — or drag a control directly onto a zone.</div>
+  <div class="fp-btn-row">
+    <button class="btn-check" onclick="fpCheckAll()">Check my design</button>
+    <button class="btn-reset" onclick="fpReset()">Reset</button>
+  </div>
+</div>
+</div>
+
+<script>
+/* ══════════════════════════════════
+   TAB SWITCHING
+══════════════════════════════════ */
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+/* ══════════════════════════════════
+   QUIZ
+══════════════════════════════════ */
+const QUESTIONS = [
+  {type:"mc",section:"Locks",badge:"badge-blue",
+   scenario:"A hospital is installing a new secure entrance to its server room. Staff need to authenticate quickly without typing long passwords, and authentication must use cryptographic verification.",
+   q:"Which access control method best meets these requirements?",
+   choices:["A traditional key lock with a physical deadbolt","A smart badge reader requiring the user to insert a card and enter a PIN","A keypad with a shared 6-digit PIN code","A motion sensor that automatically unlocks when someone approaches"],
+   correct:1,feedback:{correct:"Correct! A smart badge stores a key pair and digital certificate on the card's integrated chip. The user presents the card and enters a PIN, and the card authenticates cryptographically — fast, personal, and secure.",wrong:"Not quite. A smart badge reader (option B) stores the user's key pair and digital certificate on an embedded chip, authenticating cryptographically via PIN — meeting both requirements."}},
+  {type:"mc",section:"Locks",badge:"badge-blue",
+   scenario:"A security consultant is reviewing access control options. They need to decide between contact-based and contactless smart badges for the entry points.",
+   q:"What is the key difference between a contact-based and a contactless smart badge?",
+   choices:["Contact-based badges use fingerprint scanning; contactless use facial recognition","Contact-based badges must be physically inserted into a reader; contactless use an embedded antenna to transfer data","Contactless badges are less secure because they don't require a PIN","Contact-based badges follow ISO 14443; contactless badges follow ISO 7816"],
+   correct:1,feedback:{correct:"Correct! Contact-based cards (ISO 7816) must be inserted into a reader. Contactless cards (ISO 14443) use a tiny embedded antenna — no insertion required.",wrong:"Not quite. Contact-based cards (ISO 7816) are inserted into a reader; contactless cards (ISO 14443) use an embedded antenna. Both can require a PIN."}},
+  {type:"mc",section:"Locks",badge:"badge-blue",
+   scenario:"A colocation data center hosts server racks owned by three different companies. Each company's technicians need access to their own equipment only.",
+   q:"What physical security measure best addresses this requirement?",
+   choices:["Installing biometric locks on the front door of the data center","Placing each company's racks inside individual locked cages within the data center","Using CCTV cameras pointed at all racks at all times","Requiring all technicians to sign in at a central reception desk"],
+   correct:1,feedback:{correct:"Correct! Colocation cages are wire mesh enclosures with locked doors that isolate each company's racks so technicians can only physically access their own equipment.",wrong:"Colocation cages (option B) create a physical barrier within the shared space, ensuring each company's technicians can only reach their own racks."}},
+  {type:"dragdrop",section:"Cameras",badge:"badge-teal",
+   scenario:"A security team is choosing camera configurations for three different locations.",
+   q:"Match each location to the most appropriate camera type.",
+   items:[{id:"fixed",label:"Fixed, narrow focal length"},{id:"ptz",label:"Pan-tilt-zoom (PTZ)"}],
+   zones:[{id:"vestibule",label:"Single entry / access vestibule",correct:"fixed"},{id:"warehouse",label:"Large open warehouse floor",correct:"ptz"},{id:"serverroom",label:"Wide server room with rack rows",correct:"ptz"}],
+   feedback:{correct:"Correct! A fixed camera captures everyone at a single controlled entry. PTZ cameras are needed for large open areas where you must pan, tilt, and zoom to cover the space.",wrong:"Fixed cameras work best at single defined entry points. PTZ cameras are needed for large open areas where you need to pan, tilt, and zoom to follow subjects."}},
+  {type:"mc",section:"Cameras",badge:"badge-teal",
+   scenario:"A network administrator is designing a CCTV upgrade. The team wants to avoid running separate power cables to each new camera location.",
+   q:"Which camera network design best addresses the power constraint?",
+   choices:["Use coaxial cabling with a multiplexer at each building","Install IP cameras powered by Power over Ethernet (PoE)","Use wireless cameras with battery packs replaced monthly","Connect all cameras directly to the central DVR via fiber optic cable"],
+   correct:1,feedback:{correct:"Correct! IP cameras can use Power over Ethernet (PoE), which delivers power and data over the same standard network cable — eliminating separate power circuits.",wrong:"IP cameras with PoE (option B) carry both power and data over standard network cabling, removing the need for a dedicated power circuit at each camera."}},
+  {type:"mc",section:"Cameras",badge:"badge-teal",
+   scenario:"A security manager explains to a new hire that their CCTV system uses a multiplexer.",
+   q:"Which of the following is NOT a function of a CCTV multiplexer?",
+   choices:["Displaying images from multiple cameras on one or more screens","Allowing operators to control camera pan-tilt-zoom functions","Recording images to tape or hard drive","Encrypting camera feeds for secure transmission over the internet"],
+   correct:3,feedback:{correct:"Correct! Multiplexers handle display, camera control, and recording — but internet encryption is not one of its listed functions.",wrong:"Option D is not a function of a CCTV multiplexer. Multiplexers handle displaying feeds, controlling cameras, and recording — not internet encryption."}},
+  {type:"mc",section:"Geofencing",badge:"badge-purple",
+   scenario:"An employee arrives at the company office. Their phone automatically locks, prompts for re-authentication, and the camera becomes disabled.",
+   q:"Which combination of technologies is responsible for this behavior?",
+   choices:["GPS tracking and firewall rules","Geofencing enforced by Mobile Device Management (MDM) software","Biometric authentication triggered by badge reader proximity","An Indoor Positioning System (IPS) linked to the physical access control system"],
+   correct:1,feedback:{correct:"Correct! Geofencing defines a virtual boundary. When a device crosses it, MDM software enforces policies — locking the device, requiring re-authentication, and disabling the camera.",wrong:"Geofencing + MDM (option B) is correct. Location services detect the boundary crossing, and MDM software enforces the security policies."}},
+  {type:"mc",section:"Geofencing",badge:"badge-purple",
+   scenario:"A security architect needs to track tablets used by warehouse staff inside a large multi-floor distribution facility. GPS is unreliable indoors.",
+   q:"Which location technology should the architect use?",
+   choices:["GPS via satellite signal","Indoor Positioning System (IPS) using Wi-Fi access points and Bluetooth beacons","Geofencing using the building's perimeter fence as the boundary","CCTV with facial recognition to track staff movement"],
+   correct:1,feedback:{correct:"Correct! IPS triangulates a device's location using nearby radio sources like Wi-Fi access points and Bluetooth/RFID beacons — designed specifically for indoor environments.",wrong:"IPS (option B) works by triangulating proximity to Wi-Fi access points, cell towers, and Bluetooth/RFID beacons indoors where GPS is unreliable."}},
+  {type:"mc",section:"Geofencing",badge:"badge-purple",
+   scenario:"A student argues that geofencing should be classified as a physical security control because it uses real-world geography.",
+   q:"Is the student correct? How should geofencing be classified?",
+   choices:["Correct — geofencing is a physical control because it maps to real-world locations","Incorrect — geofencing is a logical/software control because permissions are managed by a software suite like MDM","Both — geofencing is a hybrid control spanning physical and logical categories equally","Incorrect — geofencing is an administrative control because it involves organizational policy"],
+   correct:1,feedback:{correct:"Correct! The content explicitly notes: geofencing uses physical attributes reported by location services, but is considered a logical security control as permissions are managed by software.",wrong:"Option B is correct. Despite using physical geography, enforcement is performed by software like MDM — making it a logical control."}},
+  {type:"textarea",section:"Applied scenario",badge:"badge-blue",
+   scenario:"You are a security consultant hired to recommend physical and logical security controls for a new three-story corporate office. The building has a ground-floor server room, open office areas on floors 2–3, a rooftop with HVAC equipment, and staff use company smartphones.",
+   q:"Describe at least THREE specific security controls from sections 11.3.1–11.3.3 that you would recommend and explain why each is appropriate.",
+   sampleAnswer:"Strong answers should include: smart badge readers or biometric locks on the server room door (cryptographic authentication, prevention control); colocation-style rack locks or cages for IT equipment (mitigation against insider attack); PTZ cameras in open office areas and fixed cameras at entry vestibules (detection controls); geofencing around the property using MDM to lock devices and disable cameras; and IPS for tracking tablets across multiple floors where GPS is unreliable."}
+];
+
+let qState={idx:0,scores:[],dzSelections:{},answered:false,chosen:null,done:false,taVal:''};
+
+function qRender(){
+  const app=document.getElementById('quiz-app');
+  if(qState.done){qRenderDone(app);return;}
+  const q=QUESTIONS[qState.idx];
+  const pct=Math.round((qState.idx/QUESTIONS.length)*100);
+  let html=`<div style="padding:1.5rem 0;">
+    <div class="prog-row"><div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div><span class="prog-label">${qState.idx+1} / ${QUESTIONS.length}</span></div>
+    <span class="section-badge ${q.badge}">${q.section}</span>
+    <div class="scenario-box"><div class="scenario-label">Scenario</div><p>${q.scenario}</p></div>
+    <p class="q-text">${q.q}</p>`;
+  if(q.type==='mc') html+=qRenderMC(q);
+  else if(q.type==='dragdrop') html+=qRenderDD(q);
+  else html+=qRenderTA(q);
+  html+=`</div>`;
+  app.innerHTML=html;
+  qAttach(q);
+}
+
+function qRenderMC(q){
+  let h=`<div class="choices-grid">`;
+  q.choices.forEach((c,i)=>{
+    let cls='choice';
+    if(qState.answered){if(i===q.correct)cls+=' reveal';else if(i===qState.chosen)cls+=' wrong';}
+    h+=`<button class="${cls}" data-idx="${i}" ${qState.answered?'disabled':''}>${c}</button>`;
+  });
+  h+=`</div>`;
+  if(qState.answered){const ok=qState.chosen===q.correct;h+=`<div class="feedback-box ${ok?'fb-correct':'fb-wrong'}">${ok?q.feedback.correct:q.feedback.wrong}</div>`;}
+  h+=`<div class="row-btns"><button class="skip-btn" onclick="qSkip()" ${qState.answered?'style="visibility:hidden"':''}>Skip</button><button class="btn-next" onclick="qNext()" ${qState.answered?'':'disabled'}>${qState.idx<QUESTIONS.length-1?'Next question →':'See results →'}</button></div>`;
+  return h;
+}
+
+function qRenderDD(q){
+  const sel=qState.dzSelections;
+  const usedIds=Object.values(sel);
+  let chips=`<div class="drag-bank"><div class="drag-bank-label">Options — click to assign</div>`;
+  q.items.forEach(it=>{chips+=`<span class="drag-chip ${usedIds.includes(it.id)?'used':''}" data-chip="${it.id}">${it.label}</span>`;});
+  chips+=`</div>`;
+  let zones=`<div class="drop-zones">`;
+  q.zones.forEach(z=>{
+    const filled=sel[z.id];
+    const item=filled?q.items.find(i=>i.id===filled):null;
+    let cls='drop-zone'+(filled?' filled':'');
+    if(qState.answered&&filled)cls+=filled===z.correct?' dz-correct':' dz-wrong';
+    zones+=`<div class="${cls}" data-zone="${z.id}"><span style="font-size:12px;color:var(--text-tertiary);min-width:150px">${z.label}</span><span style="font-weight:500;font-size:13px;flex:1">${item?item.label:'<span style="color:var(--text-tertiary)">click to assign</span>'}</span>${filled&&!qState.answered?`<span data-clear="${z.id}" style="font-size:12px;color:var(--text-tertiary);cursor:pointer;">clear</span>`:''}</div>`;
+  });
+  zones+=`</div>`;
+  let h=`<div class="dragdrop-area">${chips}${zones}</div>`;
+  const allFilled=q.zones.every(z=>sel[z.id]);
+  if(!qState.answered)h+=`<div class="row-btns"><span></span><button class="btn-submit" id="dd-sub" ${allFilled?'':'disabled'}>Check answers</button></div>`;
+  else{const ok=q.zones.every(z=>sel[z.id]===z.correct);h+=`<div class="feedback-box ${ok?'fb-correct':'fb-wrong'}">${ok?q.feedback.correct:q.feedback.wrong}</div><div class="row-btns"><span></span><button class="btn-next" onclick="qNext()">${qState.idx<QUESTIONS.length-1?'Next question →':'See results →'}</button></div>`;}
+  return h;
+}
+
+function qRenderTA(q){
+  let h=`<textarea id="ta-in" placeholder="Write your answer here..." ${qState.answered?'disabled':''}>${qState.taVal||''}</textarea>`;
+  if(!qState.answered)h+=`<div class="row-btns"><span></span><button class="btn-submit" id="ta-sub">Submit answer</button></div>`;
+  else h+=`<div class="feedback-box fb-correct" style="margin-top:1rem"><strong>Sample answer guidance:</strong><br><br>${q.sampleAnswer}</div><div class="row-btns"><span></span><button class="btn-next" onclick="qNext()">See results →</button></div>`;
+  return h;
+}
+
+function qAttach(q){
+  document.getElementById('quiz-app').addEventListener('click',e=>{
+    if(q.type==='mc'&&!qState.answered){
+      const btn=e.target.closest('.choice');
+      if(btn){qState.chosen=parseInt(btn.dataset.idx);qState.answered=true;qState.scores.push(qState.chosen===q.correct?1:0);qRender();}
+    }
+    if(q.type==='dragdrop'&&!qState.answered){
+      const cl=e.target.closest('[data-clear]');
+      if(cl){delete qState.dzSelections[cl.dataset.clear];qState.pendingChip=null;qRender();return;}
+      const chip=e.target.closest('[data-chip]');
+      if(chip&&!chip.classList.contains('used')){qState.pendingChip=chip.dataset.chip;qRender();return;}
+      const zone=e.target.closest('[data-zone]');
+      if(zone&&qState.pendingChip){
+        const uz=Object.entries(qState.dzSelections).find(([,v])=>v===qState.pendingChip);
+        if(uz)delete qState.dzSelections[uz[0]];
+        qState.dzSelections[zone.dataset.zone]=qState.pendingChip;
+        qState.pendingChip=null;qRender();
+      }
+      const sub=e.target.closest('#dd-sub');
+      if(sub){qState.answered=true;const ok=q.zones.every(z=>qState.dzSelections[z.id]===z.correct);qState.scores.push(ok?1:0);qRender();}
+    }
+    if(q.type==='textarea'&&!qState.answered){
+      const sub=e.target.closest('#ta-sub');
+      if(sub){qState.taVal=document.getElementById('ta-in').value;qState.answered=true;qState.scores.push(1);qRender();}
+    }
+  });
+}
+
+function qNext(){
+  if(qState.idx<QUESTIONS.length-1){qState.idx++;qState.answered=false;qState.chosen=null;qState.dzSelections={};qState.pendingChip=null;qState.taVal='';qRender();}
+  else{qState.done=true;qRender();}
+}
+function qSkip(){qNext();}
+
+function qRenderDone(app){
+  const auto=qState.scores.slice(0,QUESTIONS.length-1);
+  const total=auto.reduce((a,b)=>a+b,0);
+  const pct=Math.round((total/auto.length)*100);
+  const msg=pct===100?'Perfect score! Outstanding command of physical security controls.':pct>=80?'Great work — nearly exam-ready. Review any misses.':pct>=60?'Good effort. Focus on the scenarios you found tricky.':'Keep reviewing sections 11.3.1–11.3.3 and try again.';
+  app.innerHTML=`<div class="done-screen">
+    <div class="done-score">${pct}%</div>
+    <div class="done-label">${total} of ${auto.length} scored questions correct</div>
+    <div class="done-msg">${msg}</div>
+    <div class="score-breakdown">
+      <div class="score-card"><div class="sc-label">Locks (11.3.1)</div><div class="sc-val">${qState.scores.slice(0,3).reduce((a,b)=>a+b,0)} / 3</div></div>
+      <div class="score-card"><div class="sc-label">Cameras (11.3.2)</div><div class="sc-val">${qState.scores.slice(3,6).reduce((a,b)=>a+b,0)} / 3</div></div>
+      <div class="score-card"><div class="sc-label">Geofencing (11.3.3)</div><div class="sc-val">${qState.scores.slice(6,9).reduce((a,b)=>a+b,0)} / 3</div></div>
+    </div>
+    <p style="font-size:13px;color:var(--text-tertiary);margin-bottom:1.5rem">The open-ended question is self-assessed using the sample answer guidance provided.</p>
+    <button class="restart-btn" onclick="location.reload()">Retake assignment</button>
+  </div>`;
+}
+
+qRender();
+
+/* ══════════════════════════════════
+   FLOOR PLAN
+══════════════════════════════════ */
+const FP_TOOLS=[
+  {id:'badge',name:'Badge reader',color:'#185FA5',bg:'#E6F1FB',icon:'B',count:4,max:4,desc:'Smart badge reader + PIN — cryptographic authentication'},
+  {id:'biometric',name:'Biometric lock',color:'#0F6E56',bg:'#E1F5EE',icon:'F',count:2,max:2,desc:'Fingerprint / retina scanner — highest-assurance auth'},
+  {id:'cctv_fixed',name:'Fixed CCTV',color:'#854F0B',bg:'#FAEEDA',icon:'C',count:3,max:3,desc:'Fixed narrow camera — best for single entry points'},
+  {id:'cctv_ptz',name:'PTZ camera',color:'#712B13',bg:'#FAECE7',icon:'P',count:2,max:2,desc:'Pan-tilt-zoom — monitors large open areas'},
+  {id:'rack_lock',name:'Rack lock',color:'#534AB7',bg:'#EEEDFE',icon:'R',count:2,max:2,desc:'Locks server rack enclosures against physical access'},
+  {id:'cage',name:'Colocation cage',color:'#3C3489',bg:'#EEEDFE',icon:'G',count:1,max:1,desc:'Mesh cage isolating racks in shared datacenter space'},
+];
+
+const FP_ZONES=[
+  {id:'main_entry',label:'Main entry door',x:258,y:4,w:64,h:16,type:'door',accepts:['badge','cctv_fixed'],required:['badge'],hint:'The main entry needs access control with cryptographic verification.'},
+  {id:'server_door',label:'Server room door',x:446,y:120,w:16,h:50,type:'door',accepts:['biometric','badge'],required:['biometric'],hint:'The server room holds critical systems — use the highest assurance authentication.'},
+  {id:'exec_door',label:'Executive suite door',x:158,y:120,w:16,h:50,type:'door',accepts:['badge'],required:['badge'],hint:'The executive suite needs card-based access control with cryptographic verification.'},
+  {id:'datacenter_door',label:'Data center door',x:446,y:290,w:16,h:50,type:'door',accepts:['biometric'],required:['biometric'],hint:'The data center requires the strictest authentication — biometric only.'},
+  {id:'lobby_cam',label:'Lobby camera',x:220,y:55,w:120,h:36,type:'cam',accepts:['cctv_fixed','cctv_ptz'],required:['cctv_fixed'],hint:'The lobby has a single controlled entry — a fixed camera captures everyone passing through.'},
+  {id:'openoffice_cam',label:'Open office camera',x:30,y:200,w:110,h:44,type:'cam',accepts:['cctv_ptz'],required:['cctv_ptz'],hint:'The large open office needs a PTZ camera to pan and zoom across the whole space.'},
+  {id:'datacenter_cam',label:'Data center camera',x:462,y:310,w:110,h:44,type:'cam',accepts:['cctv_ptz','cctv_fixed'],required:['cctv_ptz'],hint:'Use a PTZ camera in the data center to monitor wide rack rows and zoom in on individuals.'},
+  {id:'server_rack1',label:'Server rack A',x:468,y:148,w:40,h:30,type:'rack',accepts:['rack_lock'],required:['rack_lock'],hint:'Each server rack must be physically locked to prevent insider access.'},
+  {id:'server_rack2',label:'Server rack B',x:514,y:148,w:40,h:30,type:'rack',accepts:['rack_lock'],required:['rack_lock'],hint:'Each server rack must be physically locked to prevent insider access.'},
+  {id:'colocation',label:'Colocation area',x:462,y:382,w:140,h:58,type:'rack',accepts:['cage'],required:['cage'],hint:'The colocation section houses equipment from multiple tenants — isolate with a cage.'},
+];
+
+const fpPlaced={};
+let fpSelectedTool=null,fpSelectedZone=null,fpRemoveConfirm=null;
+
+function fpGetTool(id){return FP_TOOLS.find(t=>t.id===id);}
+
+function fpDraw(){
+  const svg=document.getElementById('fpsvg');
+  if(!svg) return;
+  const W=640,H=460;
+  let s='';
+  const rooms=[
+    {x:10,y:20,w:620,h:430,fill:'#FAFAF8',stroke:'#C8C6BC',sw:1.5},
+    {x:168,y:20,w:270,h:110,fill:'#F1EFE8',stroke:'#D3D1C7',sw:1},
+    {x:10,y:130,w:155,h:140,fill:'#EEEDFE',stroke:'#D3D1C7',sw:1},
+    {x:10,y:270,w:155,h:180,fill:'#EAF3DE',stroke:'#D3D1C7',sw:1},
+    {x:168,y:130,w:275,h:320,fill:'#EAF3DE',stroke:'#D3D1C7',sw:1},
+    {x:446,y:20,w:184,h:165,fill:'#FEF3E2',stroke:'#D3D1C7',sw:1},
+    {x:446,y:185,w:184,h:265,fill:'#E6F1FB',stroke:'#D3D1C7',sw:1},
+  ];
+  rooms.forEach(r=>{s+=`<rect x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" rx="2" fill="${r.fill}" stroke="${r.stroke}" stroke-width="${r.sw}"/>`;});
+  const labels=[
+    {x:305,y:84,t:'Lobby'},{x:87,y:192,t:'Executive'},{x:87,y:206,t:'suite'},
+    {x:87,y:352,t:'Open office'},{x:306,y:280,t:'Open office'},
+    {x:538,y:85,t:'Server room'},{x:538,y:268,t:'Data center'},
+  ];
+  labels.forEach(l=>{s+=`<text x="${l.x}" y="${l.y}" text-anchor="middle" font-size="10" fill="#9A9891" font-family="DM Sans,sans-serif">${l.t}</text>`;});
+
+  FP_ZONES.forEach(z=>{
+    const p=fpPlaced[z.id];
+    const tool=p?fpGetTool(p):null;
+    const isSel=fpSelectedZone===z.id;
+    const dzFill=z.type==='door'?'#CBD5E1':z.type==='cam'?'#FDE8CC':'#E0D9F7';
+    const dzStroke=isSel?'#378ADD':tool?tool.color:'#aaa';
+    const dzSW=isSel?2.5:tool?1.5:1;
+    const dzDash=tool?'none':'4,2';
+    s+=`<g class="fp-zone-g" data-zone="${z.id}" style="cursor:pointer">
+      <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="3" fill="${tool?tool.bg:dzFill}" stroke="${dzStroke}" stroke-width="${dzSW}" stroke-dasharray="${dzDash}"/>`;
+    if(tool){
+      s+=`<text x="${z.x+z.w/2}" y="${z.y+z.h/2+1}" text-anchor="middle" dominant-baseline="middle" font-size="12" font-weight="bold" fill="${tool.color}" font-family="DM Sans,sans-serif">${tool.icon}</text>`;
+      s+=`<text x="${z.x+z.w/2}" y="${z.y+z.h+10}" text-anchor="middle" font-size="7.5" fill="${tool.color}" font-family="DM Sans,sans-serif">${tool.name}</text>`;
+    } else {
+      s+=`<text x="${z.x+z.w/2}" y="${z.y+z.h/2+1}" text-anchor="middle" dominant-baseline="middle" font-size="8" fill="#9A9891" font-family="DM Sans,sans-serif">${z.type}</text>`;
+    }
+    s+=`</g>`;
+  });
+  svg.innerHTML=s;
+  svg.querySelectorAll('.fp-zone-g').forEach(g=>{
+    g.addEventListener('click',()=>fpZoneClick(g.dataset.zone));
+    g.addEventListener('dragover',e=>{e.preventDefault();fpSelectedZone=g.dataset.zone;});
+    g.addEventListener('drop',e=>{e.preventDefault();const tid=e.dataTransfer.getData('tool');if(tid)fpTryPlace(g.dataset.zone,tid);});
+  });
+  fpUpdatePills();
+}
+
+function fpRenderToolbar(){
+  const tl=document.getElementById('fp-toollist');
+  if(!tl) return;
+  tl.innerHTML='';
+  FP_TOOLS.forEach(t=>{
+    const dep=t.count<=0;
+    const isSel=fpSelectedTool===t.id;
+    const div=document.createElement('div');
+    div.className='tool-item'+(dep?' depleted':'')+(isSel?' selected':'');
+    if(isSel){div.style.borderColor=t.color;div.style.background=t.bg;div.style.borderWidth='1.5px';}
+    div.setAttribute('draggable',!dep);
+    div.dataset.tool=t.id;
+    div.innerHTML=`<div class="tool-icon" style="background:${t.bg}"><span style="color:${t.color}">${t.icon}</span></div><div><div class="tool-name" style="color:${t.color}">${t.name}</div><div class="tool-count">${t.count} left</div></div>`;
+    div.addEventListener('click',()=>fpToolClick(t.id));
+    div.addEventListener('dragstart',e=>{e.dataTransfer.setData('tool',t.id);fpSelectedTool=t.id;});
+    tl.appendChild(div);
+  });
+}
+
+function fpToolClick(id){
+  const tool=fpGetTool(id);
+  if(tool.count<=0) return;
+  if(fpSelectedTool===id){fpSelectedTool=null;fpSetFeedback(tool.desc);fpRenderToolbar();return;}
+  fpSelectedTool=id;
+  fpSetFeedback(`<strong>${tool.name}</strong> selected — ${tool.desc}. Now click a zone on the floor plan.`);
+  fpRenderToolbar();
+  if(fpSelectedZone) fpTryPlace(fpSelectedZone,id);
+}
+
+function fpZoneClick(zid){
+  const zone=FP_ZONES.find(z=>z.id===zid);
+  if(fpPlaced[zid]){
+    const t=fpGetTool(fpPlaced[zid]);
+    if(fpRemoveConfirm!==zid){fpRemoveConfirm=zid;fpSetFeedback(`<strong>${t.name}</strong> is already here. Click the zone again to remove it, or select a different control to replace it.`);return;}
+    fpReturnTool(fpPlaced[zid]);delete fpPlaced[zid];fpRemoveConfirm=null;
+    fpSetFeedback('Removed. Select a control from the toolbar, then click a zone.');fpDraw();fpRenderToolbar();return;
+  }
+  fpRemoveConfirm=null;
+  if(fpSelectedTool){fpTryPlace(zid,fpSelectedTool);return;}
+  fpSelectedZone=zid;
+  fpSetFeedback(`<strong>${zone.label}</strong> selected. <em style="color:var(--text-tertiary)">Hint: ${zone.hint}</em>`);
+  fpDraw();
+}
+
+function fpTryPlace(zid,toolId){
+  const zone=FP_ZONES.find(z=>z.id===zid);
+  const tool=fpGetTool(toolId);
+  if(!zone.accepts.includes(toolId)){fpSetFeedback(`<span style="color:#A32D2D"><strong>${tool.name}</strong> is not appropriate for <strong>${zone.label}</strong>.</span> Think about what type of control this zone needs.`);return;}
+  if(fpPlaced[zid]) fpReturnTool(fpPlaced[zid]);
+  fpPlaced[zid]=toolId;
+  tool.count--;
+  fpSelectedTool=null;fpSelectedZone=null;
+  fpSetFeedback(`<span style="color:#27500A"><strong>${tool.name}</strong> placed at <strong>${zone.label}</strong>.</span> ${tool.desc}`);
+  fpDraw();fpRenderToolbar();
+}
+
+function fpReturnTool(id){const t=fpGetTool(id);if(t)t.count=Math.min(t.count+1,t.max);}
+
+function fpUpdatePills(){
+  const placed=Object.keys(fpPlaced).length;
+  const pp=document.getElementById('fp-placed-pill');
+  const zp=document.getElementById('fp-zones-pill');
+  if(pp)pp.textContent=placed+' placed';
+  if(zp)zp.textContent=FP_ZONES.length+' zones total';
+}
+
+function fpSetFeedback(html){const f=document.getElementById('fp-feedback');if(f)f.innerHTML=html;}
+
+function fpCheckAll(){
+  let correct=0,wrong=[],missing=[];
+  FP_ZONES.forEach(z=>{
+    const p=fpPlaced[z.id];
+    if(!p){missing.push(z.label);return;}
+    if(z.required.includes(p))correct++;
+    else wrong.push(`${z.label} (${fpGetTool(p).name} is not ideal here)`);
+  });
+  const total=FP_ZONES.length;
+  const pct=Math.round((correct/total)*100);
+  let msg='';
+  if(correct===total){msg=`<span style="color:#27500A;font-weight:600">Perfect! All ${total}/${total} zones correctly secured.</span> Your defense-in-depth design covers all entry points, surveillance, and rack security.`;}
+  else{
+    msg=`<span style="color:#0C447C;font-weight:600">${correct}/${total} zones correct (${pct}%).</span>`;
+    if(wrong.length)msg+=`<br><span style="color:#A32D2D">Needs review: ${wrong.join('; ')}.</span>`;
+    if(missing.length)msg+=`<br><span style="color:#854F0B">Still empty: ${missing.join(', ')}.</span>`;
+    msg+=`<br><span style="font-size:12px;color:var(--text-tertiary)">Tip: click any zone and read the hint to think through which control fits best.</span>`;
+  }
+  fpSetFeedback(msg);
+}
+
+function fpReset(){
+  FP_TOOLS.forEach(t=>t.count=t.max);
+  Object.keys(fpPlaced).forEach(k=>delete fpPlaced[k]);
+  fpSelectedTool=null;fpSelectedZone=null;fpRemoveConfirm=null;
+  fpSetFeedback('Design reset. Select a control from the toolbar, then click a zone to place it.');
+  fpDraw();fpRenderToolbar();
+}
+
+window.addEventListener('load',()=>{fpDraw();fpRenderToolbar();});
+</script>
+</body>
+</html>
